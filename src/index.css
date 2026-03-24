@@ -1,0 +1,323 @@
+/* ═══════════════════════════════════════════════
+   SWAAD SMART-OS  ·  Global Styles & Animations
+═══════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lexend', sans-serif;
+  background: #FEF9EF;
+  color: #1A1A1A;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── CSS Variables ── */
+:root {
+  --or:       #E85D04;
+  --or2:      #FF6B1A;
+  --or-pale:  rgba(232, 93, 4, 0.08);
+  --ch:       #1A1A1A;
+  --cream:    #FEF9EF;
+  --cream2:   #F5EDD8;
+  --cream3:   #EDE0C4;
+  --teal:     #0096C7;
+  --green:    #2D9B5A;
+  --red:      #D62828;
+  --amber:    #F4A261;
+  --glass:    rgba(254, 249, 239, 0.88);
+  --glassd:   rgba(26, 26, 26, 0.88);
+  --r:        16px;
+  --rs:       10px;
+  --shadow:   0 4px 24px rgba(26, 26, 26, 0.10);
+  --shadow-lg:0 8px 40px rgba(26, 26, 26, 0.14);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(232, 93, 4, 0.25); border-radius: 4px; }
+
+/* ── Glassmorphism ── */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 93, 4, 0.12);
+  border-radius: var(--r);
+}
+
+.glass-dark {
+  background: var(--glassd);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 93, 4, 0.18);
+  border-radius: var(--r);
+}
+
+/* ── Buttons ── */
+.btn-orange {
+  background: linear-gradient(135deg, var(--or), var(--or2));
+  color: #fff;
+  border: none;
+  border-radius: var(--rs);
+  padding: 10px 22px;
+  font-family: 'Lexend', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+.btn-orange:hover   { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232, 93, 4, 0.35); }
+.btn-orange:active  { transform: translateY(0); }
+.btn-orange:disabled{ opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--or);
+  color: var(--or);
+  border-radius: var(--rs);
+  padding: 9px 20px;
+  font-family: 'Lexend', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover { background: var(--or-pale); }
+
+.btn-danger {
+  background: linear-gradient(135deg, #D62828, #EF4444);
+  color: #fff;
+  border: none;
+  border-radius: var(--rs);
+  padding: 10px 22px;
+  font-family: 'Lexend', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-danger:hover { opacity: 0.9; }
+
+/* ── Keyframe Animations ── */
+@keyframes fadeUp   { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp  { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes float    { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes pulse    { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes wiggle   { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes glow     { 0%, 100% { box-shadow: 0 0 0 0 rgba(232,93,4,0.4); } 50% { box-shadow: 0 0 0 10px rgba(232,93,4,0); } }
+@keyframes steam    { 0% { opacity: 0; transform: translateY(0) scale(1); } 40% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-28px) scale(1.6); } }
+@keyframes shimmer  { from { background-position: -800px 0; } to { background-position: 800px 0; } }
+@keyframes badgeBounce { 0% { transform: scale(0.5); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+/* ── Animation Classes ── */
+.anim-fadeup    { animation: fadeUp 0.45s ease both; }
+.anim-fadein    { animation: fadeIn 0.35s ease both; }
+.anim-float     { animation: float 3.2s ease-in-out infinite; }
+.anim-spin      { animation: spin 1s linear infinite; }
+.anim-pulse     { animation: pulse 2s ease-in-out infinite; }
+.anim-wiggle    { animation: wiggle 1.8s ease-in-out infinite; }
+.anim-glow      { animation: glow 1.8s ease-in-out infinite; }
+.anim-steam-1   { animation: steam 2.2s ease-out infinite 0s; }
+.anim-steam-2   { animation: steam 2.2s ease-out infinite 0.7s; }
+.anim-steam-3   { animation: steam 2.2s ease-out infinite 1.4s; }
+.anim-badge     { animation: badgeBounce 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+.anim-slide-up  { animation: slideUp 0.4s cubic-bezier(.34,1.56,.64,1) both; }
+
+/* ── Component: Swaad Input ── */
+.swaad-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid var(--cream3);
+  border-radius: var(--rs);
+  padding: 12px 14px;
+  font-family: 'Lexend', sans-serif;
+  font-size: 14px;
+  color: var(--ch);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.swaad-input:focus { border-color: var(--or); background: #fff; }
+.swaad-input-dark {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FEF9EF;
+}
+.swaad-input-dark::placeholder { color: rgba(254, 249, 239, 0.35); }
+.swaad-input-dark:focus { border-color: var(--or); }
+
+/* ── Component: Toggle Switch ── */
+.toggle           { position: relative; display: inline-block; width: 42px; height: 24px; }
+.toggle input     { opacity: 0; width: 0; height: 0; }
+.toggle-slider    { position: absolute; cursor: pointer; inset: 0; background: #ccc; border-radius: 24px; transition: 0.3s; }
+.toggle-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.3s; }
+input:checked + .toggle-slider               { background: var(--or); }
+input:checked + .toggle-slider::before       { transform: translateX(18px); }
+
+/* ── Component: Table cards ── */
+.tbl-card {
+  transition: transform 0.18s, box-shadow 0.18s;
+  cursor: pointer;
+}
+.tbl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ── Component: Category pill ── */
+.cat-pill {
+  transition: all 0.18s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cat-pill.active {
+  background: var(--or) !important;
+  color: #fff !important;
+  border-color: var(--or) !important;
+}
+
+/* ── Component: Item card add button ── */
+.item-add-btn {
+  background: var(--or-pale);
+  color: var(--or);
+  border: 1.5px dashed var(--or);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.item-add-btn:hover {
+  background: var(--or);
+  color: #fff;
+  border-style: solid;
+}
+
+/* ── Component: Progress stage dot ── */
+.stage-dot { width: 14px; height: 14px; border-radius: 50%; transition: all 0.4s ease; flex-shrink: 0; }
+.stage-dot.done    { background: var(--green); box-shadow: 0 0 0 3px rgba(45,155,90,0.2); }
+.stage-dot.active  { background: var(--or); box-shadow: 0 0 0 5px rgba(232,93,4,0.2); animation: glow 1.5s ease infinite; }
+.stage-dot.pending { background: #ddd; }
+
+/* ── Component: Prep Screen Background ── */
+.prep-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(160deg, #1A0A00 0%, #2D1200 40%, #1A1A1A 100%);
+  overflow: hidden;
+}
+.prep-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent, transparent 40px,
+    rgba(232, 93, 4, 0.03) 40px,
+    rgba(232, 93, 4, 0.03) 80px
+  );
+  animation: pulse 4s ease-in-out infinite;
+}
+.prep-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 80%, rgba(232,93,4,0.12) 0%, transparent 70%);
+}
+
+/* ── Component: Notification type borders ── */
+.notif-order   { border-left: 3px solid var(--or); }
+.notif-billing { border-left: 3px solid var(--teal); }
+.notif-alert   { border-left: 3px solid var(--red); }
+.notif-info    { border-left: 3px solid var(--green); }
+.notif-push    { border-left: 3px solid var(--amber); }
+
+/* ── Component: Floating pill ── */
+.floating-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  animation: slideUp 0.4s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ── Modal overlay ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+/* ── Peacock accent line ── */
+.peacock-line {
+  background: linear-gradient(90deg, var(--or), var(--teal), var(--green), var(--or));
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+  height: 2px;
+  border-radius: 1px;
+}
+
+/* ── Manager grid layout ── */
+.mgr-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 57px);
+}
+
+.mgr-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: #1A1A1A;
+}
+
+.mgr-center {
+  flex: 1;
+  overflow-y: auto;
+  background: #111;
+  padding: 16px;
+}
+
+.mgr-right {
+  width: 280px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: #1A1A1A;
+  border-left: 1px solid rgba(232, 93, 4, 0.15);
+}
+
+/* ── Responsiveness ── */
+@media (max-width: 900px) {
+  .mgr-sidebar { width: 200px; }
+  .mgr-right   { width: 220px; }
+}
+@media (max-width: 700px) {
+  .mgr-sidebar { display: none; }
+  .mgr-right   { display: none; }
+}
